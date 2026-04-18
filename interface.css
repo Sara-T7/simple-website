@@ -35,21 +35,38 @@
 }
 
 body::after {
-    content: "";
-    position: fixed;
-    top: 0;
-    right: 0;
-    width: 90%;
-    height: 100%;
-    
-    background: radial-gradient(
-        circle at right,
-        rgba(232, 132, 92, 0.15),
-        transparent 70%
-    );
+  content: "";
+  position: absolute;
+  top: -80px;
+  right: -80px;
 
-    pointer-events: none;
-    z-index: -1;
+  width: 300px;
+  height: 400px;
+
+  background: radial-gradient(
+     rgba(232, 132, 92, 0.3),
+    transparent 70%
+  );
+
+  pointer-events: none;
+  z-index: -1;
+}
+body::before {  /* to create fake css body for background light we use ::before to create it with out html code the sme for above :: after */
+  content: "";
+  position: absolute; /*fixed: stays even if we scroll, so have to use absolute to stay as it is when scroll but the body must be position:relative*/
+  top: -80px;
+  left: -80px;
+
+  width: 300px;
+  height: 400px;
+
+  background: radial-gradient(
+    rgba(232, 132, 92, 0.3),
+    transparent 70%
+  );
+
+  pointer-events: none;
+  z-index: -1;
 }
  
     *, *::before, *::after {
@@ -72,7 +89,7 @@ body::after {
         .container{
             max-width: 1140px;
             margin:  0 auto;
-            padding: 0 24px;
+            padding: 0 20px;
         }
         .navbar.container{
             display: flex;
@@ -99,9 +116,9 @@ body::after {
         }
         .nav-flex{
             display: flex;
-            justify-content: space-between;
+            justify-content: space-between; /* it separates the logo and links at right and left*/
             align-items: center;
-            text-wrap: wrap;
+            text-wrap: wrap; /* it prevents from text overflow*/
             gap: 40px;
 
         }
@@ -109,11 +126,10 @@ body::after {
             font-family: 'DM Serif Display', serif;
             font-size: 1.5rem;
             font-weight: 800;
-            align-items: baseline;
+            align-items: baseline; /* center align vertically but baseline text aligns naturally like normal writing on base-line like exercise book line and it avoid the space  or different b/n blo and om*/
             letter-spacing: .02em;
-            display: inline-flex;
-        
-        }
+            display: inline-flex; /* This logo behaves like text in a line, but its inside elements are arranged with flex.*/
+      }
         a{
             text-decoration: none;
             color: inherit;
@@ -139,7 +155,7 @@ body::after {
             font-weight: 600;
             color:#1B1B1B;
             opacity: 0.7;
-            transition: opacity.25s;
+            transition: opacity .25s;
         }
         .nav-links a:hover{
           color: black;
@@ -202,7 +218,6 @@ body::after {
             position: relative;
             color: #E8845C;
             z-index: 1;
-
         }
         .hero-content h1 em::after{
          content: '';
@@ -280,6 +295,7 @@ body::after {
             width: 100%;
             height: 420px;
             box-shadow: 0 20px 60px rgba(0, 0, 0, .12);
+            animation: fadeUp .6s ease both;
          }   
          img{
             max-width: 100%;
@@ -348,7 +364,7 @@ body::after {
        }
        .header{
         text-align: center;
-        max-width: 560;
+        max-width: 560px;
         margin: 0 auto 60px;
        }
        .header h1{
@@ -363,7 +379,7 @@ body::after {
        }
        .features-card{
         display: grid;
-        grid-template-columns:repeat(3, 1fr);
+        grid-template-columns:repeat(auto-fit, minmax(300px, 1fr)); /* to be responsive for all device */
         gap: 28px;
 
        }
@@ -515,7 +531,7 @@ body::after {
        }
        .test-grid{
         display: grid;
-        grid-template-columns: repeat(3, 1fr);
+        grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
         gap: 30px;
        }
        .T-card{
@@ -653,12 +669,12 @@ body::after {
 }
 
 .footer-brand{
-    max-width: 260px;
+    max-width: 280px;
 
 }
 .footer p{
     color: #666464;
-    margin-top: 20px;
+    margin-top: 12px;
     opacity: .5;
     font-size: .9rem;
 }
@@ -677,7 +693,7 @@ body::after {
 }
 .footer ul li{
     opacity: 0.3;
-    padding: 10px 0;
+    padding: 5px 0;
     transition: opacity .35s;
     font-size: .95rem;
 }
